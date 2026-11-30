@@ -1,0 +1,11 @@
+EmployeeId,FirstName,LastName,Department,JobTitle,StartDate,EndDate,Status
+1001,Megan,Bowen,Sales,Account Executive,2024-03-01,,Active
+1002,Alex,Wilber,IT,IT Support Analyst,2023-06-12,,Active
+1003,Adele,Vance,Finance,Accountant,2022-01-10,2026-11-28,Active
+1004,Lee,Gu,HR,HR Coordinator,2026-11-30,,Active
+1005,Diego,Siciliani,Finance,Financial Analyst,2026-12-15,,Active
+1006,Isaiah,Langer,Sales,Sales Associate,2026-11-24,,Active
+1007,Johanna,Lorenz,IT,Systems Administrator,2021-09-01,,Active
+1008,Nestor,Wilke,HR,HR Manager,2020-02-03,2026-10-31,Terminated
+1010,Grady,Archie,Finance,Payroll Specialist,2025-04-01,,Active
+1011,Lynne,Robbins,Marketing,Marketing Specialist,2026-11-30,,Active

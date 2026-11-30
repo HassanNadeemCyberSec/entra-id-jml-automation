@@ -1,0 +1,9 @@
+{
+  "baselineGroups": ["GRP-AllStaff"],
+  "departmentGroups": {
+    "IT":      ["GRP-Dept-IT", "GRP-App-VPN-Admin"],
+    "HR":      ["GRP-Dept-HR", "GRP-App-HRIS"],
+    "Finance": ["GRP-Dept-Finance", "GRP-App-ERP"],
+    "Sales":   ["GRP-Dept-Sales", "GRP-App-CRM"]
+  }
+}

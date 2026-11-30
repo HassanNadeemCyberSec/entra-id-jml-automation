@@ -1,0 +1,12 @@
+{
+  "description": "Fake Entra ID directory used by Invoke-JML.ps1 -Simulate. Delete data/simulated_directory.json to reset to this seed.",
+  "users": [
+    { "id": "sim-1001", "employeeId": "1001", "userPrincipalName": "megan.bowen@contoso.onmicrosoft.com", "displayName": "Megan Bowen", "department": "Sales", "jobTitle": "Account Executive", "accountEnabled": true, "groups": ["GRP-AllStaff", "GRP-Dept-Sales", "GRP-App-CRM"] },
+    { "id": "sim-1002", "employeeId": "1002", "userPrincipalName": "alex.wilber@contoso.onmicrosoft.com", "displayName": "Alex Wilber", "department": "Sales", "jobTitle": "Sales Associate", "accountEnabled": true, "groups": ["GRP-AllStaff", "GRP-Dept-Sales", "GRP-App-CRM"] },
+    { "id": "sim-1003", "employeeId": "1003", "userPrincipalName": "adele.vance@contoso.onmicrosoft.com", "displayName": "Adele Vance", "department": "Finance", "jobTitle": "Accountant", "accountEnabled": true, "groups": ["GRP-AllStaff", "GRP-Dept-Finance", "GRP-App-ERP"] },
+    { "id": "sim-1007", "employeeId": "1007", "userPrincipalName": "johanna.lorenz@contoso.onmicrosoft.com", "displayName": "Johanna Lorenz", "department": "IT", "jobTitle": "Systems Administrator", "accountEnabled": true, "groups": ["GRP-AllStaff", "GRP-Dept-IT", "GRP-App-VPN-Admin", "GRP-App-ERP"] },
+    { "id": "sim-1008", "employeeId": "1008", "userPrincipalName": "nestor.wilke@contoso.onmicrosoft.com", "displayName": "Nestor Wilke", "department": "HR", "jobTitle": "HR Manager", "accountEnabled": false, "groups": [] },
+    { "id": "sim-1009", "employeeId": "1009", "userPrincipalName": "pradeep.gupta@contoso.onmicrosoft.com", "displayName": "Pradeep Gupta", "department": "IT", "jobTitle": "Contractor", "accountEnabled": true, "groups": ["GRP-AllStaff", "GRP-Dept-IT"] },
+    { "id": "sim-1010", "employeeId": "1010", "userPrincipalName": "grady.archie@contoso.onmicrosoft.com", "displayName": "Grady Archie", "department": "Finance", "jobTitle": "Payroll Specialist", "accountEnabled": false, "groups": [] }
+  ]
+}
