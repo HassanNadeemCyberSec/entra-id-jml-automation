@@ -32,6 +32,7 @@ param(
     [string]$HrCsvPath = 'data\hr_employees.csv',
     [string]$MappingPath = 'config\access_mapping.json',
     [string]$Domain = 'contoso.onmicrosoft.com',
+    [string]$TenantId,
     [switch]$Simulate,
     [string]$SimulatedDirectoryPath = 'data\simulated_directory.json',
     [datetime]$AsOfDate = (Get-Date).Date,
@@ -284,7 +285,10 @@ else {
         if (-not (Get-Module -ListAvailable -Name $m)) { throw "Module $m not found. Run: Install-Module Microsoft.Graph -Scope CurrentUser" }
         Import-Module $m
     }
-    Connect-MgGraph -Scopes 'User.ReadWrite.All', 'Group.ReadWrite.All' -NoWelcome
+    if (-not $TenantId) { throw 'Pass -TenantId <your tenant ID> (Entra admin center > Overview) so you sign in to the right tenant.' }
+    Connect-MgGraph -TenantId $TenantId -Scopes 'User.ReadWrite.All', 'Group.ReadWrite.All' -NoWelcome
+    $ctx = Get-MgContext
+    Write-Host "Connected to tenant $($ctx.TenantId) as $($ctx.Account)" -ForegroundColor White
 }
 #endregion
 

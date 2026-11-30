@@ -3,9 +3,13 @@
 .SYNOPSIS
     Creates the security groups listed in config\access_mapping.json in your Entra ID tenant.
     Safe to re-run: existing groups are skipped. Use -WhatIf to preview.
+.EXAMPLE
+    .\New-LabGroups.ps1 -TenantId <your-tenant-id> -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
+    [Parameter(Mandatory = $true)]
+    [string]$TenantId,
     [string]$MappingPath = 'config\access_mapping.json'
 )
 $ErrorActionPreference = 'Stop'
@@ -20,11 +24,13 @@ $mapping = Get-Content -Raw -Path $MappingPath | ConvertFrom-Json
 $names = @(@($mapping.baselineGroups) + @($mapping.departmentGroups.PSObject.Properties | ForEach-Object { $_.Value }) | Select-Object -Unique)
 
 Import-Module Microsoft.Graph.Groups
-Connect-MgGraph -Scopes 'Group.ReadWrite.All' -NoWelcome
+Connect-MgGraph -TenantId $TenantId -Scopes 'Group.ReadWrite.All' -NoWelcome
+$ctx = Get-MgContext
+Write-Host "Connected to tenant $($ctx.TenantId) as $($ctx.Account)" -ForegroundColor White
 
 foreach ($name in $names) {
     $safe = $name -replace "'", "''"
-    if (Get-MgGroup -Filter "displayName eq '$safe'" -All) { Write-Host "exists   $name" -ForegroundColor DarkGray; continue }
+    if (Get-MgGroup -Filter "displayName eq '$safe'" -All -ErrorAction Stop) { Write-Host "exists   $name" -ForegroundColor DarkGray; continue }
     if ($PSCmdlet.ShouldProcess($name, 'Create security group')) {
         New-MgGroup -BodyParameter @{
             displayName     = $name
